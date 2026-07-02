@@ -73,6 +73,11 @@
     padding: 0;
 }
 
+select, option {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+}
+
 body {
     font-family: var(--font-main);
     background-color: var(--bg-primary);
@@ -290,7 +295,7 @@ tr:hover td {
                 </div>
             </div>
             <div style="display: flex; align-items: center; gap: 10px;">
-                <select id="exportDeviceSelect" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 12px; border-radius: 8px; font-family: var(--font-main); font-size: 0.9rem; cursor: pointer; outline: none;">
+                <select id="exportDeviceSelect" style="background: var(--card-bg); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 12px; border-radius: 8px; font-family: var(--font-main); font-size: 0.9rem; cursor: pointer; outline: none;">
                     <option value="">-- 選擇設備以匯出 ZIP --</option>
                     <option value="ASYM">ASYM</option>
 <option value="ASYM2">ASYM2</option>
@@ -335,7 +340,7 @@ tr:hover td {
         </div>
         
         <div class="card">
-            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; color: #ffffff;">📡 納入本次比對的設備清單</div>
+            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--text-primary);">📡 納入本次比對的設備清單</div>
             <div style="display: flex; flex-wrap: wrap;">
                 <span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto LaneChanger</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span>
             </div>
@@ -346,7 +351,7 @@ tr:hover td {
         </div>
         
         <div class="card">
-            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: #ffffff;">📋 設定檔案差異盤點清單 (點擊檔名進入詳細差異比對網頁)</div>
+            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--text-primary);">📋 設定檔案差異盤點清單 (點擊檔名進入詳細差異比對網頁)</div>
             <div class="table-container">
                 <table id="filesTable">
                     <thead>
