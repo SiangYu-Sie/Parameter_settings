@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECS/GEM Profile 比對 - ControlJobCommand.txt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-hover-bg: rgba(30, 41, 59, 0.95);
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    
+    --color-consistent: #10b981;
+    --bg-consistent: rgba(16, 185, 129, 0.12);
+    --color-conflict: #ef4444;
+    --bg-conflict: rgba(239, 68, 68, 0.12);
+    --color-partial: #f59e0b;
+    --bg-partial: rgba(245, 158, 11, 0.12);
+    --color-unique: #3b82f6;
+    --bg-unique: rgba(59, 130, 246, 0.12);
+    
+    --table-header-bg: #0f172a;
+    --table-row-even: rgba(30, 41, 59, 0.3);
+    --table-row-hover: rgba(99, 102, 241, 0.08);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-hover-bg: rgba(255, 255, 255, 0.98);
+    --accent-color: #4f46e5;
+    --accent-light: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    
+    --color-consistent: #059669;
+    --bg-consistent: rgba(5, 150, 105, 0.08);
+    --color-conflict: #dc2626;
+    --bg-conflict: rgba(220, 38, 38, 0.08);
+    --color-partial: #d97706;
+    --bg-partial: rgba(217, 119, 6, 0.08);
+    --color-unique: #2563eb;
+    --bg-unique: rgba(37, 99, 235, 0.08);
+    
+    --table-header-bg: #e2e8f0;
+    --table-row-even: #f8fafc;
+    --table-row-hover: rgba(79, 70, 229, 0.06);
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-consistent { background-color: var(--bg-consistent); color: var(--color-consistent); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-conflict { background-color: var(--bg-conflict); color: var(--color-conflict); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-partial { background-color: var(--bg-partial); color: var(--color-partial); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-unique { background-color: var(--bg-unique); color: var(--color-unique); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Card design */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Table design */
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--table-row-even);
+}
+
+tr:hover td {
+    background-color: var(--table-row-hover);
+}
+
+.mono {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+        
+        .conflict-cell {
+            color: #ff7b72;
+            font-weight: 500;
+        }
+        [data-theme="light"] .conflict-cell {
+            color: #c93b3b;
+        }
+        
+        .proj-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-right: 4px;
+            font-family: var(--font-mono);
+        }
+        [data-theme="light"] .proj-tag {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .row-highlight-conflict td {
+            background-color: rgba(239, 68, 68, 0.05) !important;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .summary-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <a href="../index.html" class="back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    返回主儀表板
+                </a>
+                <h1 style="margin-top: 0.5rem;">📁 設定檔：ControlJobCommand.txt</h1>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切換主題">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+        
+        <div class="card">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">一致性得分</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">100.0%</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">總項目 (ID) 數</div>
+                    <div class="summary-val">8</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">完全一致</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">8</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設定衝突</div>
+                    <div class="summary-val" style="color: var(--color-conflict);">0</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">部分一致</div>
+                    <div class="summary-val" style="color: var(--color-partial);">0</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設備獨有</div>
+                    <div class="summary-val" style="color: var(--color-unique);">0</div>
+                </div>
+            </div>
+            
+            <div class="toolbar">
+                <input type="text" class="search-box" id="searchBox" placeholder="搜尋主鍵 (Key) 或參數數值..." oninput="filterTable()">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">全部</button>
+                <button class="filter-btn" data-filter="consistent" onclick="setFilter(this, 'consistent')">一致</button>
+                <button class="filter-btn" data-filter="conflict" onclick="setFilter(this, 'conflict')">衝突</button>
+                <button class="filter-btn" data-filter="partial" onclick="setFilter(this, 'partial')">部分</button>
+                <button class="filter-btn" data-filter="unique" onclick="setFilter(this, 'unique')">獨有</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="diffTable">
+                    <thead>
+                        <tr>
+                            <th>套用設備</th><th>Command</th><th>狀態</th><th>Comment</th><th>Parameters</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">CJDESELECT</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJDeselect Comment</td><td>UNITNO,UINT_1,12,1</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJHOQ</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJHOQ Comment</td><td></td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJSTART</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJStart Comment</td><td></td></tr><tr class="row-consistent" ><td><span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJCANCEL</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJCancel Comment</td><td>ACTION,UINT_1,Delete Associated PJ,1</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJRESUME</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJResume Comment</td><td></td></tr><tr class="row-consistent" ><td><span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJABORT</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJAbort Comment</td><td>ACTION,UINT_1,Delete Associated PJ,1</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJPAUSE</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJPause Comment</td><td></td></tr><tr class="row-consistent" ><td><span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CJSTOP</td><td><span class="badge badge-consistent">Consistent</span></td><td>CJStop Comment</td><td>ACTION,UINT_1,Delete Associated PJ,1</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentFilter = 'all';
+        
+        function setFilter(btn, filterType) {
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filterType;
+            filterTable();
+        }
+        
+        function filterTable() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#diffTable tbody tr');
+            
+            rows.forEach(row => {
+                let showByFilter = false;
+                if (currentFilter === 'all') {
+                    showByFilter = true;
+                } else if (currentFilter === 'consistent' && row.classList.contains('row-consistent')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'conflict' && row.classList.contains('row-conflict')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'partial' && row.classList.contains('row-partial')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'unique' && row.classList.contains('row-unique')) {
+                    showByFilter = true;
+                }
+                
+                const text = row.textContent.toLowerCase();
+                const showByQuery = text.includes(query);
+                
+                if (showByFilter && showByQuery) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECS/GEM Profile 比對 - EqpSV.csv</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-hover-bg: rgba(30, 41, 59, 0.95);
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    
+    --color-consistent: #10b981;
+    --bg-consistent: rgba(16, 185, 129, 0.12);
+    --color-conflict: #ef4444;
+    --bg-conflict: rgba(239, 68, 68, 0.12);
+    --color-partial: #f59e0b;
+    --bg-partial: rgba(245, 158, 11, 0.12);
+    --color-unique: #3b82f6;
+    --bg-unique: rgba(59, 130, 246, 0.12);
+    
+    --table-header-bg: #0f172a;
+    --table-row-even: rgba(30, 41, 59, 0.3);
+    --table-row-hover: rgba(99, 102, 241, 0.08);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-hover-bg: rgba(255, 255, 255, 0.98);
+    --accent-color: #4f46e5;
+    --accent-light: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    
+    --color-consistent: #059669;
+    --bg-consistent: rgba(5, 150, 105, 0.08);
+    --color-conflict: #dc2626;
+    --bg-conflict: rgba(220, 38, 38, 0.08);
+    --color-partial: #d97706;
+    --bg-partial: rgba(217, 119, 6, 0.08);
+    --color-unique: #2563eb;
+    --bg-unique: rgba(37, 99, 235, 0.08);
+    
+    --table-header-bg: #e2e8f0;
+    --table-row-even: #f8fafc;
+    --table-row-hover: rgba(79, 70, 229, 0.06);
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-consistent { background-color: var(--bg-consistent); color: var(--color-consistent); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-conflict { background-color: var(--bg-conflict); color: var(--color-conflict); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-partial { background-color: var(--bg-partial); color: var(--color-partial); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-unique { background-color: var(--bg-unique); color: var(--color-unique); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Card design */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Table design */
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--table-row-even);
+}
+
+tr:hover td {
+    background-color: var(--table-row-hover);
+}
+
+.mono {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+        
+        .conflict-cell {
+            color: #ff7b72;
+            font-weight: 500;
+        }
+        [data-theme="light"] .conflict-cell {
+            color: #c93b3b;
+        }
+        
+        .proj-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-right: 4px;
+            font-family: var(--font-mono);
+        }
+        [data-theme="light"] .proj-tag {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .row-highlight-conflict td {
+            background-color: rgba(239, 68, 68, 0.05) !important;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .summary-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <a href="../index.html" class="back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    返回主儀表板
+                </a>
+                <h1 style="margin-top: 0.5rem;">📁 設定檔：EqpSV.csv</h1>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切換主題">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+        
+        <div class="card">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">一致性得分</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">0.0%</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">總項目 (ID) 數</div>
+                    <div class="summary-val">104</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">完全一致</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">0</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設定衝突</div>
+                    <div class="summary-val" style="color: var(--color-conflict);">11</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">部分一致</div>
+                    <div class="summary-val" style="color: var(--color-partial);">17</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設備獨有</div>
+                    <div class="summary-val" style="color: var(--color-unique);">76</div>
+                </div>
+            </div>
+            
+            <div class="toolbar">
+                <input type="text" class="search-box" id="searchBox" placeholder="搜尋主鍵 (Key) 或參數數值..." oninput="filterTable()">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">全部</button>
+                <button class="filter-btn" data-filter="consistent" onclick="setFilter(this, 'consistent')">一致</button>
+                <button class="filter-btn" data-filter="conflict" onclick="setFilter(this, 'conflict')">衝突</button>
+                <button class="filter-btn" data-filter="partial" onclick="setFilter(this, 'partial')">部分</button>
+                <button class="filter-btn" data-filter="unique" onclick="setFilter(this, 'unique')">獨有</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="diffTable">
+                    <thead>
+                        <tr>
+                            <th>套用設備</th><th>ID</th><th>狀態</th><th>DataType</th><th>Length</th><th>Name</th><th>Remark</th><th>SeqNo</th><th>Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">100</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>LOADER_MAGAZINE_BARCODE</td><td></td><td>37</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">101</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>LOADER_MAGAZINE_MAP</td><td></td><td>38</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">102</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>LOADER_WAFER_ID</td><td></td><td>39</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">103</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UNLOADER_MAGAZINE_BARCODE</td><td></td><td>41</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">104</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UNLOADER_MAGAZINE_MAP</td><td></td><td>40</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">105</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UNLOADER_WAFER_ID</td><td></td><td>42</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">106</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>LOADER_MAGAZINE_BARCODE2</td><td></td><td>43</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1001</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>EQUIPMENT_REMOTECONTROLSTATUS</td><td></td><td>1</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1002</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>EQUIPMENT_REMOTECONTROLRESULT</td><td></td><td>2</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1003</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>EQUIPMENT_LOCALCONTROLSTATUS</td><td></td><td>3</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1004</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>EQUIPMENT_LOCALCONTROLRESULT</td><td></td><td>4</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1005</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>REEL_STATUS</td><td></td><td>5</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1006</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>DIECOUNT_COMPARERESULT</td><td></td><td>6</td><td></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">2001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">BOOLEAN</td><td class="conflict-cell"></td><td class="conflict-cell">SV_BOOLEAN</td><td class="conflict-cell"></td><td class="conflict-cell">1</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">INTERLOCK_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">1</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">LOADPORT1_CLAMP</td><td class="conflict-cell"></td><td class="conflict-cell">1</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">2002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">ASCII</td><td class="conflict-cell"></td><td class="conflict-cell">SV_CONTROL_JOB_NAME</td><td class="conflict-cell"></td><td class="conflict-cell">2</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">CONVEYOR_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">2</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">LOADPORT1_FOUP_PRESENCE</td><td class="conflict-cell"></td><td class="conflict-cell">2</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">2003</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">FT_4</td><td class="conflict-cell"></td><td class="conflict-cell">SV_INMP1_NOW_TEMP</td><td class="conflict-cell"></td><td class="conflict-cell">3</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2003</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">WAFER_INPUT_SENSOR</td><td class="conflict-cell"></td><td class="conflict-cell">3</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2003</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">LOADPORT1_DOOR_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">3</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">2004</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">BINARY</td><td class="conflict-cell"></td><td class="conflict-cell">SV_BINARY</td><td class="conflict-cell"></td><td class="conflict-cell">4</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2004</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">WAFER12_OFFSET_SENSOR</td><td class="conflict-cell"></td><td class="conflict-cell">4</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2004</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">ALIGNER_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">4</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">2005</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">ASCII</td><td class="conflict-cell"></td><td class="conflict-cell">SV_2005_RECIPENAME</td><td class="conflict-cell"></td><td class="conflict-cell">21</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2005</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">WAFER_ARRIVE_SENSOR</td><td class="conflict-cell"></td><td class="conflict-cell">5</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2005</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">UP_ROBOT_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">5</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="6"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2006</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">WAFER_OUTPUT_SENSOR</td><td class="conflict-cell"></td><td class="conflict-cell">6</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="6"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2006</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">LOW_ROBOT_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">6</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="7"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2007</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">WAFER_IN_THE_SEAT_SENSOR</td><td class="conflict-cell"></td><td class="conflict-cell">7</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="7"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2007</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">DUC_STATUS</td><td class="conflict-cell"></td><td class="conflict-cell">7</td><td class="conflict-cell"></td></tr><tr class="row-unique" ><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2008</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>STATIC_ELIMINATORS_STATUS</td><td></td><td>8</td><td></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="8"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">2101</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">RED_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">1</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="8"><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">2101</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">ASCII</td><td class="conflict-cell"></td><td class="conflict-cell">RED_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">21</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="8"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2101</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">ACCESS_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">8</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="9"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">2102</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">YELLOW_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">2</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="9"><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">2102</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">ASCII</td><td class="conflict-cell"></td><td class="conflict-cell">YELLOW_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">22</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="9"><td><span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span></td><td class="mono font-bold">2102</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">RED_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">9</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="10"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">2103</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">GREEN_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">3</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="10"><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">2103</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">ASCII</td><td class="conflict-cell"></td><td class="conflict-cell">GREEN_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">23</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="10"><td><span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span></td><td class="mono font-bold">2103</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">YELLOW_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">10</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="11"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">2104</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">BLUE_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">4</td><td class="conflict-cell"></td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="11"><td><span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span></td><td class="mono font-bold">2104</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">UINT_1</td><td class="conflict-cell"></td><td class="conflict-cell">GREEN_LIGHT_STATE</td><td class="conflict-cell"></td><td class="conflict-cell">11</td><td class="conflict-cell"></td></tr><tr class="row-partial" ><td><span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span></td><td class="mono font-bold">2105</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_1</td><td></td><td>BLUE_LIGHT_STATE</td><td></td><td>12</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2106</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>LOADPORT1_STATE</td><td></td><td>13</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">2200</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>PP_SELECT_STATE</td><td></td><td>13</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2201</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>PLANT</td><td></td><td>14</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2202</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>OPER</td><td></td><td>16</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2203</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>SCHEDULE</td><td></td><td>15</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2204</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>YEAR</td><td></td><td>17</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2205</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>USERID</td><td></td><td>18</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2206</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>MACHINEID</td><td></td><td>19</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2207</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>DATETIME</td><td></td><td>20</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">2208</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>DEDUCTION</td><td></td><td>21</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">3001</td><td><span class="badge badge-partial">Partial</span></td><td>LIST</td><td></td><td>LIST_SV1</td><td></td><td>5</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">3002</td><td><span class="badge badge-partial">Partial</span></td><td>LIST</td><td></td><td>LIST_SV2</td><td></td><td>6</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">3004</td><td><span class="badge badge-partial">Partial</span></td><td>LINK</td><td></td><td>LIST_SV4</td><td></td><td>7</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4000</td><td><span class="badge badge-partial">Partial</span></td><td>ASCII</td><td></td><td>SV_4000</td><td></td><td>8</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4003</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_2</td><td></td><td>SV_4003</td><td></td><td>9</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4004</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_4</td><td></td><td>SV_4004</td><td></td><td>10</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4005</td><td><span class="badge badge-partial">Partial</span></td><td>FT_4</td><td></td><td>SV_4005</td><td></td><td>11</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4006</td><td><span class="badge badge-partial">Partial</span></td><td>INT_1</td><td></td><td>SV_4006</td><td></td><td>12</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4007</td><td><span class="badge badge-partial">Partial</span></td><td>INT_2</td><td></td><td>SV_4007</td><td></td><td>13</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">4008</td><td><span class="badge badge-partial">Partial</span></td><td>INT_4</td><td></td><td>SV_4008</td><td></td><td>14</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">5001</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_4</td><td></td><td>CURRENT_TEMPERATURE</td><td></td><td>17</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">5002</td><td><span class="badge badge-partial">Partial</span></td><td>ASCII</td><td></td><td>CURRENT_PROCESSWIP</td><td></td><td>18</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">5003</td><td><span class="badge badge-partial">Partial</span></td><td>LINK</td><td></td><td>GROUP_1</td><td></td><td>19</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">5004</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_2</td><td></td><td>CURRENT_STEP</td><td></td><td>20</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">5100</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>EQ_STATUS</td><td></td><td>24</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">20000</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>LOT ID</td><td></td><td>23</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">20001</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>DISPATCH LIST ID</td><td></td><td>24</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">20002</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>RINGID</td><td></td><td>22</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30000</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>RECIPE NAME</td><td></td><td>25</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30001</td><td><span class="badge badge-unique">Unique</span></td><td>INT_1</td><td></td><td>WAFER COLUMNS</td><td></td><td>26</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30002</td><td><span class="badge badge-unique">Unique</span></td><td>INT_1</td><td></td><td>WAFER ROWS</td><td></td><td>27</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30003</td><td><span class="badge badge-unique">Unique</span></td><td>FT_8</td><td></td><td>WAFER X PITHCH</td><td></td><td>28</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30004</td><td><span class="badge badge-unique">Unique</span></td><td>FT_8</td><td></td><td>WAFER Y PITHCH</td><td></td><td>29</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30005</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UNDERFILL WIDTH RECIPE</td><td></td><td>30</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30006</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>FILLET HEIGHT RECIPE</td><td></td><td>31</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30007</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>DIE CRACK RECIPE</td><td></td><td>32</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30008</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UF CREEPING RECIPE</td><td></td><td>33</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30009</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>UF BLEEDING RECIPE</td><td></td><td>34</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">30010</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>FILLET WIDTH LIGHT LEVEL</td><td></td><td>35</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">40000</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>INSPECT_RESULT</td><td></td><td>36</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">100001</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_1</td><td></td><td>SV_EQP_STSTUS</td><td></td><td>15</td><td></td></tr><tr class="row-partial" ><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">100002</td><td><span class="badge badge-partial">Partial</span></td><td>UINT_4</td><td></td><td>SV_UINT_4</td><td></td><td>16</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000101</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>EFEM_PROCESS_STATE</td><td></td><td>1</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000102</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_PRESSURE</td><td></td><td>2</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000103</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_PRESSURE_DIFFERECE</td><td></td><td>3</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000104</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_AIR_PRESSURE_LP</td><td></td><td>24</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000105</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_VACUUM_PRESSURE_LP</td><td></td><td>25</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000106</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_VACUUM_PRESSURE_ROBOT</td><td></td><td>26</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000107</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_VACUUM_PRESSURE_ROBOT_BLADE_1</td><td></td><td>27</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000108</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_VACUUM_PRESSURE_ROBOT_BLADE_2</td><td></td><td>28</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000111</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_TOOL_WINDOW</td><td></td><td>4</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000112</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_ALIGNER</td><td></td><td>5</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000113</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_LP</td><td></td><td>6</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000114</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_TOOL_WINDOW_2</td><td></td><td>29</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000115</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_TOOL_WINDOW_3</td><td></td><td>30</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000116</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_TOOL_WINDOW_4</td><td></td><td>32</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000117</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_TEMPERATURE_TOOL_WINDOW_5</td><td></td><td>31</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000121</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_TOOL_WINDOW</td><td></td><td>7</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000122</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_ALIGNER</td><td></td><td>8</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000123</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_LP</td><td></td><td>9</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000124</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_TOOL_WINDOW_2</td><td></td><td>33</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000125</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_TOOL_WINDOW_3</td><td></td><td>34</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000126</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_TOOL_WINDOW_4</td><td></td><td>35</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000127</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_HUMIDITY_TOOL_WINDOW_5</td><td></td><td>36</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000131</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_CDA_FLOW_1</td><td></td><td>10</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000132</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_CDA_FLOW_2</td><td></td><td>11</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000133</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_CDA_FLOW_3</td><td></td><td>12</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000134</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_CDA_FLOW_4</td><td></td><td>13</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000135</td><td><span class="badge badge-unique">Unique</span></td><td>FT_4</td><td></td><td>EFEM_IONIZER_CDA_FLOW_5</td><td></td><td>14</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000141</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_4</td><td></td><td>EFEM_FFU_SPEED_1</td><td></td><td>15</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000142</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_4</td><td></td><td>EFEM_FFU_SPEED_2</td><td></td><td>16</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000201</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>ROBOT_BLADE_1_PRESENCE_SENSOR_1_STATUS</td><td></td><td>17</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000202</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>ROBOT_BLADE_1_PRESENCE_SENSOR_2_STATUS</td><td></td><td>18</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000203</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>ROBOT_BLADE_2_PRESENCE_SENSOR_1_STATUS</td><td></td><td>19</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000204</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>ROBOT_BLADE_2_PRESENCE_SENSOR_2_STATUS</td><td></td><td>20</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000301</td><td><span class="badge badge-unique">Unique</span></td><td>UINT_1</td><td></td><td>ALIGNER_PRESENCE_SENSOR_STATUS</td><td></td><td>21</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000501</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>PORT_STATE_1</td><td></td><td>22</td><td></td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2000502</td><td><span class="badge badge-unique">Unique</span></td><td>ASCII</td><td></td><td>PORT_STATE_2</td><td></td><td>23</td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentFilter = 'all';
+        
+        function setFilter(btn, filterType) {
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filterType;
+            filterTable();
+        }
+        
+        function filterTable() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#diffTable tbody tr');
+            
+            rows.forEach(row => {
+                let showByFilter = false;
+                if (currentFilter === 'all') {
+                    showByFilter = true;
+                } else if (currentFilter === 'consistent' && row.classList.contains('row-consistent')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'conflict' && row.classList.contains('row-conflict')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'partial' && row.classList.contains('row-partial')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'unique' && row.classList.contains('row-unique')) {
+                    showByFilter = true;
+                }
+                
+                const text = row.textContent.toLowerCase();
+                const showByQuery = text.includes(query);
+                
+                if (showByFilter && showByQuery) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

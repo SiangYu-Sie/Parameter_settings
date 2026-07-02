@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECS/GEM Profile 比對 - DefineReport.txt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-hover-bg: rgba(30, 41, 59, 0.95);
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    
+    --color-consistent: #10b981;
+    --bg-consistent: rgba(16, 185, 129, 0.12);
+    --color-conflict: #ef4444;
+    --bg-conflict: rgba(239, 68, 68, 0.12);
+    --color-partial: #f59e0b;
+    --bg-partial: rgba(245, 158, 11, 0.12);
+    --color-unique: #3b82f6;
+    --bg-unique: rgba(59, 130, 246, 0.12);
+    
+    --table-header-bg: #0f172a;
+    --table-row-even: rgba(30, 41, 59, 0.3);
+    --table-row-hover: rgba(99, 102, 241, 0.08);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-hover-bg: rgba(255, 255, 255, 0.98);
+    --accent-color: #4f46e5;
+    --accent-light: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    
+    --color-consistent: #059669;
+    --bg-consistent: rgba(5, 150, 105, 0.08);
+    --color-conflict: #dc2626;
+    --bg-conflict: rgba(220, 38, 38, 0.08);
+    --color-partial: #d97706;
+    --bg-partial: rgba(217, 119, 6, 0.08);
+    --color-unique: #2563eb;
+    --bg-unique: rgba(37, 99, 235, 0.08);
+    
+    --table-header-bg: #e2e8f0;
+    --table-row-even: #f8fafc;
+    --table-row-hover: rgba(79, 70, 229, 0.06);
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-consistent { background-color: var(--bg-consistent); color: var(--color-consistent); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-conflict { background-color: var(--bg-conflict); color: var(--color-conflict); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-partial { background-color: var(--bg-partial); color: var(--color-partial); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-unique { background-color: var(--bg-unique); color: var(--color-unique); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Card design */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Table design */
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--table-row-even);
+}
+
+tr:hover td {
+    background-color: var(--table-row-hover);
+}
+
+.mono {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+        
+        .conflict-cell {
+            color: #ff7b72;
+            font-weight: 500;
+        }
+        [data-theme="light"] .conflict-cell {
+            color: #c93b3b;
+        }
+        
+        .proj-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-right: 4px;
+            font-family: var(--font-mono);
+        }
+        [data-theme="light"] .proj-tag {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .row-highlight-conflict td {
+            background-color: rgba(239, 68, 68, 0.05) !important;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .summary-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <a href="../index.html" class="back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    返回主儀表板
+                </a>
+                <h1 style="margin-top: 0.5rem;">📁 設定檔：DefineReport.txt</h1>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切換主題">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+        
+        <div class="card">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">一致性得分</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">0.0%</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">總項目 (ID) 數</div>
+                    <div class="summary-val">133</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">完全一致</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">0</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設定衝突</div>
+                    <div class="summary-val" style="color: var(--color-conflict);">31</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">部分一致</div>
+                    <div class="summary-val" style="color: var(--color-partial);">18</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設備獨有</div>
+                    <div class="summary-val" style="color: var(--color-unique);">84</div>
+                </div>
+            </div>
+            
+            <div class="toolbar">
+                <input type="text" class="search-box" id="searchBox" placeholder="搜尋主鍵 (Key) 或參數數值..." oninput="filterTable()">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">全部</button>
+                <button class="filter-btn" data-filter="consistent" onclick="setFilter(this, 'consistent')">一致</button>
+                <button class="filter-btn" data-filter="conflict" onclick="setFilter(this, 'conflict')">衝突</button>
+                <button class="filter-btn" data-filter="partial" onclick="setFilter(this, 'partial')">部分</button>
+                <button class="filter-btn" data-filter="unique" onclick="setFilter(this, 'unique')">獨有</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="diffTable">
+                    <thead>
+                        <tr>
+                            <th>套用設備</th><th>RPID</th><th>狀態</th><th>VIDs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">Auto TH</span></td><td class="mono font-bold">1</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">8200, 14</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">1</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">6, 3</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">Auto TH</span></td><td class="mono font-bold">2</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">8111</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">2</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">6, 3</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">Auto TH</span></td><td class="mono font-bold">3</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">14</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">3</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">6, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">4</td><td><span class="badge badge-unique">Unique</span></td><td>47</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">5</td><td><span class="badge badge-unique">Unique</span></td><td>41, 42, 4142</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">6</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3, 463</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">7</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3, 463</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">8</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3, 463</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">9</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3, 463</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">10</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">11</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2005, 3, 448</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">11</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2000, 2001</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">12</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2005, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">13</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2002, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">14</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2002, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">15</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">16</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">17</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448, 450</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">18</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448, 450</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">19</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 3, 448</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">20</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 448, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">21</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 464, 3, 463</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">22</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 464, 3, 463</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">22</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">23</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448, 443, 2003, 444, 446</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">24</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">25</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 3, 448, 443, 2003, 444, 446</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">26</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 2010, 3, 2003, 450, 445</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="6"><td><span class="proj-tag">Auto TH</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">27</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="6"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">27</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2000, 3, 2013, 2010, 448, 443, 2003, 444, 446</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="7"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">28</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">11</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="7"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">28</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2000, 3, 444</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">29</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 444, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">30</td><td><span class="badge badge-unique">Unique</span></td><td>2001, 2000, 444, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">31</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4182, 4181, 4184, 4150</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">32</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4182, 4181, 4184, 4150</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="8"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">33</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">141, 143, 148, 4182, 4181, 4184, 4150</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="8"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">33</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2002</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">34</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 149, 4185, 4182, 4181, 4184, 145, 144, 147</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">35</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 149, 4185, 4182, 4181, 4184, 145, 144, 147</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">36</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4160, 4185, 4182, 4181, 4184</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">37</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4160, 4185, 4182, 4181, 4184</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">38</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4160, 4185, 4182, 4181, 4184</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">39</td><td><span class="badge badge-unique">Unique</span></td><td>141, 143, 148, 4182, 4181, 4184</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">40</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="9"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">41</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="9"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">41</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">141, 143, 148</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">42</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">43</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="10"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">44</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="10"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">44</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2005</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">45</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 4162, 4163, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="11"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">46</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">241, 251, 4162, 4163, 3, 249, 242, 243, 252</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="11"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">46</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">141, 143, 148, 4160</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">47</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 4162, 4163, 3, 249, 242, 243, 252</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">48</td><td><span class="badge badge-unique">Unique</span></td><td>241, 251, 3, 249, 242, 243, 252</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">49</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="12"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">50</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="12"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">50</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="13"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">51</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3004</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="13"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">51</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="14"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">52</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="14"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">52</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="15"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">53</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3005</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="15"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">53</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">54</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="16"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">55</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="16"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">55</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2000, 2001, 2013, 2003, 2010</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">56</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">57</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">58</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">59</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="17"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">60</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="17"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">60</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">61</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 4181, 4182, 3, 343, 348, 349, 350, 351, 4171, 344</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">62</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 4181, 4182, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">63</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 346, 4181, 4182, 3</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">64</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 4186, 4183, 4182, 3, 4187, 346</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">65</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 4186, 4183, 4182, 3, 4187, 346</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="18"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">66</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 4186, 4183, 4188, 4180, 4182, 3, 4187, 346</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="18"><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">66</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2000</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">67</td><td><span class="badge badge-unique">Unique</span></td><td>341, 342, 4170, 4186, 4183, 4188, 4180, 4182, 3, 4187, 346</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">68</td><td><span class="badge badge-unique">Unique</span></td><td>4186, 4183, 4188, 3, 4187</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">69</td><td><span class="badge badge-unique">Unique</span></td><td>4186, 4183, 4188, 3, 4187</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="19"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">70</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3006</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="19"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">70</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 4186, 4183, 4188, 4180, 4182, 3, 4187, 346</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="20"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">71</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3006</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="20"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">71</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">341, 342, 4170, 4186, 4183, 4188, 4180, 4182, 3, 4187, 346</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="21"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">72</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3007</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="21"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">72</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">4186, 4183, 4188, 3, 4187</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="22"><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">73</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3007</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="22"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">73</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">4186, 4183, 4188, 3, 4187</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">74</td><td><span class="badge badge-unique">Unique</span></td><td>4100</td></tr><tr class="row-unique" ><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">75</td><td><span class="badge badge-unique">Unique</span></td><td>4100, 4300, 4301, 4302</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">77</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 2000, 4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020, 4021, 4022, 4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030, 4031, 4032, 4033, 4034, 4035, 4036, 4037, 4038, 4039, 4040, 4041, 4042, 4043, 4044, 4045, 4046, 4047, 4048, 4049, 4050</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">80</td><td><span class="badge badge-unique">Unique</span></td><td>3002</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto LaneChanger</span></td><td class="mono font-bold">81</td><td><span class="badge badge-unique">Unique</span></td><td>3003</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">88</td><td><span class="badge badge-partial">Partial</span></td><td>2000</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">91</td><td><span class="badge badge-partial">Partial</span></td><td>241, 251</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="23"><td><span class="proj-tag">TrimGap</span></td><td class="mono font-bold">100</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">1, 2, 3</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="23"><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">100</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">100, 101, 102</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="24"><td><span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">101</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">4001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="24"><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">101</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">103, 104, 105</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">141</td><td><span class="badge badge-partial">Partial</span></td><td>341, 342, 4170, 346, 347, 4180, 4183, 349</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">150</td><td><span class="badge badge-partial">Partial</span></td><td>341, 342, 4170, 346, 347, 4180, 4183</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">161</td><td><span class="badge badge-partial">Partial</span></td><td>346, 341, 342, 4170</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">182</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 441, 443</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">192</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 441, 448, 444, 449</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">194</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 441, 448, 447, 2013, 449</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">198</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 2000, 444</td></tr><tr class="row-unique" ><td><span class="proj-tag">Under Fill</span></td><td class="mono font-bold">200</td><td><span class="badge badge-unique">Unique</span></td><td>40000</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">251</td><td><span class="badge badge-partial">Partial</span></td><td>2001, 2000, 464</td></tr><tr class="row-unique" ><td><span class="proj-tag">TrimGap</span></td><td class="mono font-bold">999</td><td><span class="badge badge-unique">Unique</span></td><td>3</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1001</td><td><span class="badge badge-unique">Unique</span></td><td>1001</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1002</td><td><span class="badge badge-unique">Unique</span></td><td>1001</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1003</td><td><span class="badge badge-unique">Unique</span></td><td>1003</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1004</td><td><span class="badge badge-unique">Unique</span></td><td>1004</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1005</td><td><span class="badge badge-unique">Unique</span></td><td>1005</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">1006</td><td><span class="badge badge-unique">Unique</span></td><td>1006</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">5005</td><td><span class="badge badge-unique">Unique</span></td><td>5005</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">5006</td><td><span class="badge badge-unique">Unique</span></td><td>5006</td></tr><tr class="row-unique" ><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">5007</td><td><span class="badge badge-unique">Unique</span></td><td>5007</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">5199</td><td><span class="badge badge-partial">Partial</span></td><td>341, 342, 4170, 4186, 4183</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">5699</td><td><span class="badge badge-partial">Partial</span></td><td>4186, 4183, 4188</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">5709</td><td><span class="badge badge-partial">Partial</span></td><td>4186, 4183</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">5789</td><td><span class="badge badge-partial">Partial</span></td><td>341, 342, 4170, 4186, 4183, 4188</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6001</td><td><span class="badge badge-unique">Unique</span></td><td>6001</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6002</td><td><span class="badge badge-unique">Unique</span></td><td>6002</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6011</td><td><span class="badge badge-unique">Unique</span></td><td>6011</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6012</td><td><span class="badge badge-unique">Unique</span></td><td>6012</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6013</td><td><span class="badge badge-unique">Unique</span></td><td>6013</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6014</td><td><span class="badge badge-unique">Unique</span></td><td>6014</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6015</td><td><span class="badge badge-unique">Unique</span></td><td>6015</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6016</td><td><span class="badge badge-unique">Unique</span></td><td>6016</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6021</td><td><span class="badge badge-unique">Unique</span></td><td>6021</td></tr><tr class="row-unique" ><td><span class="proj-tag">Auto Clamp</span></td><td class="mono font-bold">6022</td><td><span class="badge badge-unique">Unique</span></td><td>6022</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">6200</td><td><span class="badge badge-partial">Partial</span></td><td>2000, 2022, 2023, 4110, 4100, 4200</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">6290</td><td><span class="badge badge-partial">Partial</span></td><td>41, 42</td></tr><tr class="row-partial" ><td><span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">6300</td><td><span class="badge badge-partial">Partial</span></td><td>47</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="25"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">10001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3101</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="25"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3001, 3002, 3003, 3004</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="25"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10001</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="26"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span></td><td class="mono font-bold">10002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">3102</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="26"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2002, 2003, 2004, 2005</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="26"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10002</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2002</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="27"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10003</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2002, 2004, 2005, 2006</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="27"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10003</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2003</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="28"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10004</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2001, 2004, 2007</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="28"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10004</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2005</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="29"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10005</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">6, 3005, 3006</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="29"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10005</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2006</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="30"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10006</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2200</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="30"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10006</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2004, 2005</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="31"><td><span class="proj-tag">WDBA1-100</span></td><td class="mono font-bold">10007</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">14</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="31"><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10007</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">2004, 2006</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10008</td><td><span class="badge badge-unique">Unique</span></td><td>2007</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10011</td><td><span class="badge badge-unique">Unique</span></td><td>3001</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10012</td><td><span class="badge badge-unique">Unique</span></td><td>3002</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10013</td><td><span class="badge badge-unique">Unique</span></td><td>3003</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10014</td><td><span class="badge badge-unique">Unique</span></td><td>6, 3001, 3101</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10015</td><td><span class="badge badge-unique">Unique</span></td><td>14</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10016</td><td><span class="badge badge-unique">Unique</span></td><td>14, 3204, 3002, 3201, 3202, 3203</td></tr><tr class="row-unique" ><td><span class="proj-tag">WWDA</span></td><td class="mono font-bold">10017</td><td><span class="badge badge-unique">Unique</span></td><td>14, 3204, 3002, 3201, 3202, 3203, 3205</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentFilter = 'all';
+        
+        function setFilter(btn, filterType) {
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filterType;
+            filterTable();
+        }
+        
+        function filterTable() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#diffTable tbody tr');
+            
+            rows.forEach(row => {
+                let showByFilter = false;
+                if (currentFilter === 'all') {
+                    showByFilter = true;
+                } else if (currentFilter === 'consistent' && row.classList.contains('row-consistent')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'conflict' && row.classList.contains('row-conflict')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'partial' && row.classList.contains('row-partial')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'unique' && row.classList.contains('row-unique')) {
+                    showByFilter = true;
+                }
+                
+                const text = row.textContent.toLowerCase();
+                const showByQuery = text.includes(query);
+                
+                if (showByFilter && showByQuery) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

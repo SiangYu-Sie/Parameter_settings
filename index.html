@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECS/GEM Profile 跨設備設定比對主儀表板</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-hover-bg: rgba(30, 41, 59, 0.95);
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    
+    --color-consistent: #10b981;
+    --bg-consistent: rgba(16, 185, 129, 0.12);
+    --color-conflict: #ef4444;
+    --bg-conflict: rgba(239, 68, 68, 0.12);
+    --color-partial: #f59e0b;
+    --bg-partial: rgba(245, 158, 11, 0.12);
+    --color-unique: #3b82f6;
+    --bg-unique: rgba(59, 130, 246, 0.12);
+    
+    --table-header-bg: #0f172a;
+    --table-row-even: rgba(30, 41, 59, 0.3);
+    --table-row-hover: rgba(99, 102, 241, 0.08);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-hover-bg: rgba(255, 255, 255, 0.98);
+    --accent-color: #4f46e5;
+    --accent-light: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    
+    --color-consistent: #059669;
+    --bg-consistent: rgba(5, 150, 105, 0.08);
+    --color-conflict: #dc2626;
+    --bg-conflict: rgba(220, 38, 38, 0.08);
+    --color-partial: #d97706;
+    --bg-partial: rgba(217, 119, 6, 0.08);
+    --color-unique: #2563eb;
+    --bg-unique: rgba(37, 99, 235, 0.08);
+    
+    --table-header-bg: #e2e8f0;
+    --table-row-even: #f8fafc;
+    --table-row-hover: rgba(79, 70, 229, 0.06);
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-consistent { background-color: var(--bg-consistent); color: var(--color-consistent); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-conflict { background-color: var(--bg-conflict); color: var(--color-conflict); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-partial { background-color: var(--bg-partial); color: var(--color-partial); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-unique { background-color: var(--bg-unique); color: var(--color-unique); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Card design */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Table design */
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--table-row-even);
+}
+
+tr:hover td {
+    background-color: var(--table-row-hover);
+}
+
+.mono {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dash-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            backdrop-filter: blur(8px);
+        }
+        
+        .dash-val {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+            font-family: var(--font-mono);
+        }
+        
+        .proj-tag {
+            display: inline-block;
+            background-color: var(--accent-gradient);
+            color: #ffffff;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-right: 6px;
+            margin-bottom: 6px;
+            font-family: var(--font-code);
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+        }
+        
+        .coverage-tag {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            font-family: var(--font-code);
+        }
+        [data-theme="light"] .coverage-tag {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .file-report-link {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .file-report-link:hover {
+            color: var(--accent-color);
+            text-decoration: underline;
+        }
+        
+        .toolbar {
+            margin-bottom: 1.5rem;
+        }
+        .search-box {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            box-shadow: var(--shadow);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>📊 SECS/GEM Profile 跨設備設定比對主儀表板</h1>
+                <div style="color: var(--text-muted); font-size: 0.95rem; margin-top: 0.25rem;">
+                    對齊並分析多個設備的 CSV 與 TXT 設定檔案，高亮不一致以防生產衝突。
+                </div>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切換主題">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+        
+        <div class="dashboard-grid">
+            <div class="dash-card">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">平均相似度</div>
+                <div class="dash-val" style="color: var(--color-consistent);">5.2%</div>
+            </div>
+            <div class="dash-card">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">設定衝突率</div>
+                <div class="dash-val" style="color: var(--color-conflict);">42.7%</div>
+            </div>
+            <div class="dash-card">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">比對設備數</div>
+                <div class="dash-val" style="color: var(--accent-light);">13</div>
+            </div>
+            <div class="dash-card">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">總比對檔案數</div>
+                <div class="dash-val">22</div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; color: #ffffff;">📡 納入本次比對的設備清單</div>
+            <div style="display: flex; flex-wrap: wrap;">
+                <span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto LaneChanger</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span>
+            </div>
+        </div>
+        
+        <div class="toolbar">
+            <input type="text" class="search-box" id="searchBox" placeholder="輸入設定檔名進行動態過濾篩選..." oninput="filterTable()">
+        </div>
+        
+        <div class="card">
+            <div style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; color: #ffffff;">📋 設定檔案差異盤點清單 (點擊檔名進入詳細差異比對網頁)</div>
+            <div class="table-container">
+                <table id="filesTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>設定檔名稱</th>
+                            <th>一致性得分</th>
+                            <th>衝突數 (Conflicts)</th>
+                            <th>一致數</th>
+                            <th>部分一致</th>
+                            <th>設備獨有</th>
+                            <th>總參數數</th>
+                            <th>設備涵蓋率</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+        <tr class="file-row">
+            <td>1</td>
+            <td>
+                <a href="reports/CarrierActionRequest.txt.html" class="file-report-link">
+                    <strong>CarrierActionRequest.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-consistent">92.3%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>12</td>
+            <td>1</td>
+            <td>0</td>
+            <td class="mono">13</td>
+            <td><span class="coverage-tag">12/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>2</td>
+            <td>
+                <a href="reports/CommandParameter.csv.html" class="file-report-link">
+                    <strong>CommandParameter.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">2.8%</span></td>
+            <td><span class="badge badge-danger">1</span></td>
+            <td>1</td>
+            <td>11</td>
+            <td>23</td>
+            <td class="mono">36</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>3</td>
+            <td>
+                <a href="reports/ControlJobCommand.txt.html" class="file-report-link">
+                    <strong>ControlJobCommand.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-consistent">100.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>8</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="mono">8</td>
+            <td><span class="coverage-tag">12/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>4</td>
+            <td>
+                <a href="reports/ControlJobCommandParameter.csv.html" class="file-report-link">
+                    <strong>ControlJobCommandParameter.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>0</td>
+            <td>1</td>
+            <td>1</td>
+            <td class="mono">2</td>
+            <td><span class="coverage-tag">12/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>5</td>
+            <td>
+                <a href="reports/CustomSxFyHandle.csv.html" class="file-report-link">
+                    <strong>CustomSxFyHandle.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">20.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>1</td>
+            <td>4</td>
+            <td>0</td>
+            <td class="mono">5</td>
+            <td><span class="coverage-tag">6/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>6</td>
+            <td>
+                <a href="reports/DefineReport.txt.html" class="file-report-link">
+                    <strong>DefineReport.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">31</span></td>
+            <td>0</td>
+            <td>18</td>
+            <td>84</td>
+            <td class="mono">133</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>7</td>
+            <td>
+                <a href="reports/EqpAlarm.csv.html" class="file-report-link">
+                    <strong>EqpAlarm.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">978</span></td>
+            <td>0</td>
+            <td>185</td>
+            <td>349</td>
+            <td class="mono">1512</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>8</td>
+            <td>
+                <a href="reports/EqpDV.csv.html" class="file-report-link">
+                    <strong>EqpDV.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">112</span></td>
+            <td>0</td>
+            <td>26</td>
+            <td>41</td>
+            <td class="mono">179</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>9</td>
+            <td>
+                <a href="reports/EqpEC.csv.html" class="file-report-link">
+                    <strong>EqpEC.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">4</span></td>
+            <td>0</td>
+            <td>12</td>
+            <td>231</td>
+            <td class="mono">247</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>10</td>
+            <td>
+                <a href="reports/EqpEvent.csv.html" class="file-report-link">
+                    <strong>EqpEvent.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">56</span></td>
+            <td>0</td>
+            <td>36</td>
+            <td>127</td>
+            <td class="mono">219</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>11</td>
+            <td>
+                <a href="reports/EqpSV.csv.html" class="file-report-link">
+                    <strong>EqpSV.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">11</span></td>
+            <td>0</td>
+            <td>17</td>
+            <td>76</td>
+            <td class="mono">104</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>12</td>
+            <td>
+                <a href="reports/HostDisableAlarm.csv.html" class="file-report-link">
+                    <strong>HostDisableAlarm.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-consistent">100.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>1</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="mono">1</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>13</td>
+            <td>
+                <a href="reports/LinkEventReport.txt.html" class="file-report-link">
+                    <strong>LinkEventReport.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">95</span></td>
+            <td>0</td>
+            <td>41</td>
+            <td>65</td>
+            <td class="mono">201</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>14</td>
+            <td>
+                <a href="reports/ObjectDefine.txt.html" class="file-report-link">
+                    <strong>ObjectDefine.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-partial">33.3%</span></td>
+            <td><span class="badge badge-danger">5</span></td>
+            <td>3</td>
+            <td>1</td>
+            <td>0</td>
+            <td class="mono">9</td>
+            <td><span class="coverage-tag">12/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>15</td>
+            <td>
+                <a href="reports/ProcessJobCommandParameter.csv.html" class="file-report-link">
+                    <strong>ProcessJobCommandParameter.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-partial">33.3%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>1</td>
+            <td>1</td>
+            <td>1</td>
+            <td class="mono">3</td>
+            <td><span class="coverage-tag">12/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>16</td>
+            <td>
+                <a href="reports/RemoteCommand.txt.html" class="file-report-link">
+                    <strong>RemoteCommand.txt</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">18</span></td>
+            <td>0</td>
+            <td>7</td>
+            <td>31</td>
+            <td class="mono">56</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>17</td>
+            <td>
+                <a href="reports/SystemDV - 複製.csv.html" class="file-report-link">
+                    <strong>SystemDV - 複製.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-consistent">100.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>78</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="mono">78</td>
+            <td><span class="coverage-tag">2/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>18</td>
+            <td>
+                <a href="reports/SystemDV.csv.html" class="file-report-link">
+                    <strong>SystemDV.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">1.6%</span></td>
+            <td><span class="badge badge-danger">40</span></td>
+            <td>4</td>
+            <td>103</td>
+            <td>105</td>
+            <td class="mono">252</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>19</td>
+            <td>
+                <a href="reports/SystemEC.csv.html" class="file-report-link">
+                    <strong>SystemEC.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">16.7%</span></td>
+            <td><span class="badge badge-danger">11</span></td>
+            <td>7</td>
+            <td>9</td>
+            <td>15</td>
+            <td class="mono">42</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>20</td>
+            <td>
+                <a href="reports/SystemEvent.csv.html" class="file-report-link">
+                    <strong>SystemEvent.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">0.0%</span></td>
+            <td><span class="badge badge-danger">51</span></td>
+            <td>0</td>
+            <td>147</td>
+            <td>63</td>
+            <td class="mono">261</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>21</td>
+            <td>
+                <a href="reports/SystemSV - 複製.csv.html" class="file-report-link">
+                    <strong>SystemSV - 複製.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-consistent">100.0%</span></td>
+            <td><span class="badge badge-secondary">0</span></td>
+            <td>65</td>
+            <td>0</td>
+            <td>0</td>
+            <td class="mono">65</td>
+            <td><span class="coverage-tag">2/13</span></td>
+        </tr>
+        
+        <tr class="file-row">
+            <td>22</td>
+            <td>
+                <a href="reports/SystemSV.csv.html" class="file-report-link">
+                    <strong>SystemSV.csv</strong>
+                </a>
+            </td>
+            <td><span class="badge badge-conflict">3.8%</span></td>
+            <td><span class="badge badge-danger">184</span></td>
+            <td>12</td>
+            <td>45</td>
+            <td>76</td>
+            <td class="mono">317</td>
+            <td><span class="coverage-tag">13/13</span></td>
+        </tr>
+        
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function filterTable() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#filesTable tbody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

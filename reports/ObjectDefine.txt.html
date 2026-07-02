@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SECS/GEM Profile 比對 - ObjectDefine.txt</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --card-hover-bg: rgba(30, 41, 59, 0.95);
+    --accent-color: #6366f1;
+    --accent-light: #818cf8;
+    --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    
+    --color-consistent: #10b981;
+    --bg-consistent: rgba(16, 185, 129, 0.12);
+    --color-conflict: #ef4444;
+    --bg-conflict: rgba(239, 68, 68, 0.12);
+    --color-partial: #f59e0b;
+    --bg-partial: rgba(245, 158, 11, 0.12);
+    --color-unique: #3b82f6;
+    --bg-unique: rgba(59, 130, 246, 0.12);
+    
+    --table-header-bg: #0f172a;
+    --table-row-even: rgba(30, 41, 59, 0.3);
+    --table-row-hover: rgba(99, 102, 241, 0.08);
+    --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    --font-main: 'Outfit', sans-serif;
+    --font-code: 'Fira Code', monospace;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #ffffff;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.8);
+    --card-hover-bg: rgba(255, 255, 255, 0.98);
+    --accent-color: #4f46e5;
+    --accent-light: #6366f1;
+    --accent-gradient: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+    
+    --color-consistent: #059669;
+    --bg-consistent: rgba(5, 150, 105, 0.08);
+    --color-conflict: #dc2626;
+    --bg-conflict: rgba(220, 38, 38, 0.08);
+    --color-partial: #d97706;
+    --bg-partial: rgba(217, 119, 6, 0.08);
+    --color-unique: #2563eb;
+    --bg-unique: rgba(37, 99, 235, 0.08);
+    
+    --table-header-bg: #e2e8f0;
+    --table-row-even: #f8fafc;
+    --table-row-hover: rgba(79, 70, 229, 0.06);
+    --shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 2rem;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1.5rem;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-light);
+    text-decoration: none;
+    font-weight: 600;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+.back-link:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.theme-toggle:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-light);
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 4px;
+    text-transform: uppercase;
+}
+
+.badge-consistent { background-color: var(--bg-consistent); color: var(--color-consistent); border: 1px solid rgba(16, 185, 129, 0.3); }
+.badge-conflict { background-color: var(--bg-conflict); color: var(--color-conflict); border: 1px solid rgba(239, 68, 68, 0.3); }
+.badge-partial { background-color: var(--bg-partial); color: var(--color-partial); border: 1px solid rgba(245, 158, 11, 0.3); }
+.badge-unique { background-color: var(--bg-unique); color: var(--color-unique); border: 1px solid rgba(59, 130, 246, 0.3); }
+
+/* Card design */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    backdrop-filter: blur(8px);
+}
+
+/* Table design */
+.table-container {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-top: 1rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 0.85rem 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: var(--table-header-bg);
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+tr:nth-child(even) td {
+    background-color: var(--table-row-even);
+}
+
+tr:hover td {
+    background-color: var(--table-row-hover);
+}
+
+.mono {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+}
+
+        
+        .conflict-cell {
+            color: #ff7b72;
+            font-weight: 500;
+        }
+        [data-theme="light"] .conflict-cell {
+            color: #c93b3b;
+        }
+        
+        .proj-tag {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 1px 6px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            margin-right: 4px;
+            font-family: var(--font-mono);
+        }
+        [data-theme="light"] .proj-tag {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+        
+        .row-highlight-conflict td {
+            background-color: rgba(239, 68, 68, 0.05) !important;
+        }
+        
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .summary-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .summary-val {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+        
+        .toolbar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+        
+        .search-box {
+            flex-grow: 1;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            font-family: var(--font-main);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        .filter-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <a href="../index.html" class="back-link">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                    返回主儀表板
+                </a>
+                <h1 style="margin-top: 0.5rem;">📁 設定檔：ObjectDefine.txt</h1>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切換主題">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
+        </header>
+        
+        <div class="card">
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">一致性得分</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">33.3%</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">總項目 (ID) 數</div>
+                    <div class="summary-val">9</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">完全一致</div>
+                    <div class="summary-val" style="color: var(--color-consistent);">3</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設定衝突</div>
+                    <div class="summary-val" style="color: var(--color-conflict);">5</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">部分一致</div>
+                    <div class="summary-val" style="color: var(--color-partial);">1</div>
+                </div>
+                <div class="summary-card">
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">設備獨有</div>
+                    <div class="summary-val" style="color: var(--color-unique);">0</div>
+                </div>
+            </div>
+            
+            <div class="toolbar">
+                <input type="text" class="search-box" id="searchBox" placeholder="搜尋主鍵 (Key) 或參數數值..." oninput="filterTable()">
+                <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">全部</button>
+                <button class="filter-btn" data-filter="consistent" onclick="setFilter(this, 'consistent')">一致</button>
+                <button class="filter-btn" data-filter="conflict" onclick="setFilter(this, 'conflict')">衝突</button>
+                <button class="filter-btn" data-filter="partial" onclick="setFilter(this, 'partial')">部分</button>
+                <button class="filter-btn" data-filter="unique" onclick="setFilter(this, 'unique')">獨有</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="diffTable">
+                    <thead>
+                        <tr>
+                            <th>套用設備</th><th>ObjectID</th><th>狀態</th><th>Attributes</th><th>Comment</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CARRIERLOC</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Carrier Location ID (Identifier ID),M,Y; CARRIERID,ASCII,Carrier ID of the Carrier at the Carrier location,R,N</td><td class="conflict-cell">Carrier Location Type,Y</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="1"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">CARRIERLOC</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Carrier Location ID (Identifier ID),M,Y; CARRIERID,ASCII,Carrier ID of the Carrier at the Carrier location,R,N; CARRIERLOCSTATE,UINT_1,Carrier Location State,O,N</td><td class="conflict-cell">Carrier Location Type,Y</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">LOADPORT</td><td><span class="badge badge-consistent">Consistent</span></td><td>OBJID,UINT_1,Port ID (Identifier ID),M,Y; PORTID,UINT_1,Port ID,M,N; PORTSTATEINFO,LIST,Port State Info,M,N; PORTASSOCIATIONSTATE,UINT_1,Port Association State,M,N; PORTTRANSFERSTATE,UINT_1,Port Transfer State,M,N; ACCESSMODE,UINT_1,Access Mode,M,N</td><td>Load Port Type,Y</td></tr><tr class="row-partial" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">BATCHLOC</td><td><span class="badge badge-partial">Partial</span></td><td>OBJID,ASCII,Batch Location ID (Identifier ID),M,Y; BATCHLOCSTATE,UINT_1,Batch Location state,R,N; BATCHSUBSTIDMAP,LIST,Ordered list of substrate identifiers corresponding to the positions in a batch,R,N; DISABLEEVENTS,BOOLEAN,When set to TRUE\ the transitions for this batch location do not generate events to the host,R,N</td><td>Batch Location Type,Y</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">PROCESSJOB</td><td><span class="badge badge-consistent">Consistent</span></td><td>OBJID,ASCII,Process Job ID (Identifier ID),M,Y; PAUSEEVENT,LIST,Pause Event,M,Y; PRJOBSTATE,UINT_1,PR Job State,R,Y; PRMTLNAMELIST,LIST,PR Mtl Name List,M,Y; PRMTLTYPE,BINARY,PR Mtl Type,M,Y; PRPROCESSSTART,BOOLEAN,PR Process Start,M,Y; PRRECIPEMETHOD,UINT_1,PR Recipe Method,M,Y; RECID,ASCII,Rec ID,M,Y; RECVARIABLELIST,LIST,Rec Variable List,M,Y</td><td>Process Job Type,N</td></tr><tr class="row-consistent" ><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">Wafer Edge WBSM</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">EPTTRACKER</td><td><span class="badge badge-consistent">Consistent</span></td><td>OBJID,ASCII,EPTTracker ID (Identifier ID),M,Y; BLOCKEDREASON,UINT_1,Blocked Reason,O,N; BLOCKEDREASONTEXT,ASCII,Blocked Reason Text,O,N; DISABLEEVENTONTRANSITION,LIST,Disable Event On Transition,O,N; EPTELEMENTTYPE,UINT_1,EPT Element Type,O,N; EPTSTATE,UINT_1,EPT State,O,N; EPTSTATETIME,UINT_4,EPT State Time,O,N; EPTELEMENTNAME,ASCII,EPT Element Name,O,N; PREVIOUSEPTSTATE,UINT_1,Previous EPT State,O,N; PREVIOUSTASKNAME,ASCII,Previous Task Name,O,N; PREVIOUSTASKTYPE,UINT_1,Previous Task Type,O,N; TASKNAME,ASCII,Task Name,O,N; TASKTYPE,UINT_1,Task Type,O,N; TRANSITIONTIMESTAMP,ASCII,Transition Timestamp,O,N; TRANSITION,UINT_1,Transition,O,N; TRACKEREVENTID,UINT_4,Tracker Event ID,O,N</td><td>EPT Tracker Type,Y</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">SUBSTRATE</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate ID (Identifier ID),M,Y; LOTID,ASCII,Lot ID,O,N; MATERIALSTATUS,UINT_1,Material Status,O,N; SUBSTDESTINATION,ASCII,Subst Destination,O,N; SUBSTHISTORY,LIST,Subst History,O,N; SUBSTLOCID,ASCII,Subst Loc ID,O,N; SUBSTPROCSTATE,UINT_1,Subst Proc State,O,N; SUBSTSOURCE,ASCII,Subst Source,O,N; SUBSTSTATE,UINT_1,Subst State,R,N; SUBSTTYPE,UINT_1,Subst Type,O,N; SUBSTUSAGE,UINT_1,Subst Usage,O,N; BATCHLOCID,ASCII,Identifier for current batch location,O,N; SUBSTPOSINBATCH,ASCII,Current substrate position in a batch,O,N; SUBSTIDSTATUS,UINT_1,Status of the substrate ID,O,N; ACQUIREDID,ASCII,Contains the ID read from the substrate,O,N</td><td class="conflict-cell">Substrate Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">SUBSTRATE</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate ID (Identifier ID),M,Y; LOTID,ASCII,Lot ID,O,N; MATERIALSTATUS,UINT_1,Material Status,O,N; SUBSTDESTINATION,ASCII,Subst Destination,O,N; SUBSTHISTORY,LIST,Subst History,O,N; SUBSTLOCID,ASCII,Subst Loc ID,O,N; SUBSTPROCSTATE,UINT_1,Subst Proc State,O,N; SUBSTSOURCE,ASCII,Subst Source,O,N; SUBSTSTATE,UINT_1,Subst State,R,N; SUBSTTYPE,UINT_1,Subst Type,O,N; SUBSTUSAGE,UINT_1,Subst Usage,O,N</td><td class="conflict-cell">Substrate Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">CoPos</span></td><td class="mono font-bold">SUBSTRATE</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate ID (Identifier ID),M,Y; LOTID,ASCII,Lot ID,O,N; MATERIALSTATUS,UINT_1,Material Status,O,N; SUBSTDESTINATION,ASCII,Subst Destination,O,N; SUBSTHISTORY,LIST,Subst History,O,N; SUBSTLOCID,ASCII,Subst Loc ID,O,N; SUBSTPROCSTATE,UINT_1,Subst Proc State,O,N; SUBSTSOURCE,ASCII,Subst Source,O,N; SUBSTSTATE,UINT_1,Subst State,R,N; SUBSTTYPE,UINT_1,Subst Type,O,N; SUBSTUSAGE,UINT_1,Subst Usage,O,N; SUBSTACQUIREDID,ASCII,Subst AcquiredID,O,N; SUBSTBATCHLOCID,ASCII,Subst BatchLocID,O,N; SUBSTSUBSTIDSTATUS,ASCII,Subst SubstIDStatus,O,N; SUBSTSUBSTPOSINBATCH,ASCII,Subst SubstPosInBatch,O,N; SUBSTDISABLEEVENTS,BOOLEAN,Subst DisableEvents,O,N; BATCHLOCID,ASCII,Identifier for current batch location,O,N; SUBSTPOSINBATCH,ASCII,Current substrate position in a batch,O,N; SUBSTIDSTATUS,UINT_1,Status of the substrate ID,O,N; ACQUIREDID,ASCII,Contains the ID read from the substrate,O,N</td><td class="conflict-cell">Substrate Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">Incoming</span></td><td class="mono font-bold">SUBSTRATE</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate ID (Identifier ID),M,Y; LOTID,ASCII,Lot ID,O,N; MATERIALSTATUS,UINT_1,Material Status,O,N; SUBSTDESTINATION,ASCII,Subst Destination,O,N; SUBSTHISTORY,LIST,Subst History,O,N; SUBSTLOCID,ASCII,Subst Loc ID,O,N; SUBSTPROCSTATE,UINT_1,Subst Proc State,O,N; SUBSTSOURCE,ASCII,Subst Source,O,N; SUBSTSTATE,UINT_1,Subst State,R,N; SUBSTTYPE,UINT_1,Subst Type,O,N; SUBSTUSAGE,UINT_1,Subst Usage,O,N; SUBSTRATETYPE,ASCII,Substrate Type,O,N; MAPDATA,ASCII,Map Data,O,N</td><td class="conflict-cell">Substrate Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="2"><td><span class="proj-tag">TrimGap</span></td><td class="mono font-bold">SUBSTRATE</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate ID (Identifier ID),M,Y; LOTID,ASCII,Lot ID,O,N; MATERIALSTATUS,UINT_1,Material Status,O,N; SUBSTDESTINATION,ASCII,Subst Destination,O,N; SUBSTHISTORY,LIST,Subst History,O,N; SUBSTLOCID,ASCII,Subst Loc ID,O,N; SUBSTPROCSTATE,UINT_1,Subst Proc State,O,N; SUBSTSOURCE,ASCII,Subst Source,O,N; SUBSTSTATE,UINT_1,Subst State,R,N; SUBSTTYPE,UINT_1,Subst Type,O,N; SUBSTUSAGE,UINT_1,Subst Usage,O,N; SUBSTACQUIREDID,ASCII,Subst AcquiredID,O,N; SUBSTBATCHLOCID,ASCII,Subst BatchLocID,O,N; SUBSTSUBSTIDSTATUS,ASCII,Subst SubstIDStatus,O,N; SUBSTSUBSTPOSINBATCH,ASCII,Subst SubstPosInBatch,O,N; BATCHLOCID,ASCII,Identifier for current batch location,O,N; SUBSTPOSINBATCH,ASCII,Current substrate position in a batch,O,N; SUBSTIDSTATUS,UINT_1,Status of the substrate ID,O,N; ACQUIREDID,ASCII,Contains the ID read from the substrate,O,N</td><td class="conflict-cell">Substrate Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">SUBSTLOC</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate Location ID (Identifier ID),M,Y; SUBSTID,ASCII,Substrate ID of the substrate at the substrate location,R,N; SUBSTLOCSTATE,UINT_1,State of Substrate Location,R,N; DISABLEEVENTS,BOOLEAN,When set to TRUE\ the transitions for this substrate location do not generate events to the host,R,N</td><td class="conflict-cell">Substrate Location Type,Y</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="3"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">SUBSTLOC</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Substrate Location ID (Identifier ID),M,Y; SUBSTID,ASCII,Substrate ID of the substrate at the substrate location,R,N; SUBSTLOCSTATE,UINT_1,State of Substrate Location,R,N</td><td class="conflict-cell">Substrate Location Type,Y</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CONTROLJOB</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Control Job ID (Identifier ID),M,Y; CARRIERINPUTSPEC,LIST,Carrier Input Spec,R,N; CURRENTPRJOB,LIST,Current PR Job,R,N; DATACOLLECTIONPLAN,ASCII,Data Collection Plan,M,N; MTRLOUTBYSTATUS,LIST,Mtrl Out By Status,O,N; MTRLOUTSPEC,LIST,Mtrl Out Spec,M,N; PAUSEEVENT,LIST,Pause Event,O,N; PROCESSINGCTRLSPEC,LIST,Processing Ctrl Spec,M,N; PROCESSORDERMGMT,UINT_1,Process Order Mgmt,M,N; STARTMETHOD,BOOLEAN,Start Method,M,N; STATE,UINT_1,State,R,N</td><td class="conflict-cell">Control Job Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="4"><td><span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">CONTROLJOB</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Control Job ID (Identifier ID),M,Y; CARRIERINPUTSPEC,LIST,Carrier Input Spec,R,N; CURRENTPRJOB,LIST,Current PR Job,R,N; DATACOLLECTIONPLAN,ASCII,Data Collection Plan,M,N; MTRLOUTBYSTATUS,LIST,Mtrl Out By Status,O,N; MTRLOUTSPEC,LIST,Mtrl Out Spec,M,N; PAUSEEVENT,LIST,Pause Event,O,N; PROCESSINGCTRLSPEC,LIST,Processing Ctrl Spec,M,N; PROCESSORDERMGMT,UINT_1,Process Order Mgmt,M,N; STARTMETHOD,BOOLEAN,Start Method,M,N; STATE,UINT_1,State,R,N; PRJOBSTATUSLIST,LIST,PRJob Status List,O,N</td><td class="conflict-cell">Control Job Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">ASYM</span> <span class="proj-tag">ASYM2</span> <span class="proj-tag">CoPos</span> <span class="proj-tag">TrimGap</span> <span class="proj-tag">Under Fill</span> <span class="proj-tag">Wafer Edge WBSM</span></td><td class="mono font-bold">CARRIER</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Carrier ID (Identifier ID),M,Y; CAPACITY,UINT_1,Capacity,O,N; CARRIERIDSTATUS,UINT_1,Carrier ID Status,O,N; CARRIERACCESSINGSTATUS,UINT_1,Carrier Accessing Status,O,N; SUBSTRATECOUNT,UINT_1,Substrate Count,O,N; CONTENTMAP,LIST,Content Map,O,N; SLOTMAP,LIST,Slot Map,O,N; LOCATIONID,ASCII,Location ID,O,N; SLOTMAPSTATUS,UINT_1,Slot Map Status,O,N; USAGE,ASCII,Usage,O,N; CCPIMMINENTLEADTIMEINTERVAL,UINT_2,Carrier Complete Prediction Lead Time Interval,O,N; CCPREDICTEDTIME,ASCII,Carrier Complete Predicted Time,O,N; CCPSTATUS,UINT_1,State of the Carrier Complete Prediction of the carrier,O,N; CCPTIMEOUTINTERVAL,UINT_2,Carrier Complete Prediction Timeout Interval,O,N</td><td class="conflict-cell">Carrier Type,N</td></tr><tr class="row-conflict row-highlight-conflict" data-conflict-id="5"><td><span class="proj-tag">Auto Clamp</span> <span class="proj-tag">Auto TH</span> <span class="proj-tag">Incoming</span> <span class="proj-tag">WDBA1-100</span> <span class="proj-tag">WWDA</span> <span class="proj-tag">WaferMoldingAOI</span></td><td class="mono font-bold">CARRIER</td><td><span class="badge badge-conflict">Conflict</span></td><td class="conflict-cell">OBJID,ASCII,Carrier ID (Identifier ID),M,Y; CAPACITY,UINT_1,Capacity,O,N; CARRIERIDSTATUS,UINT_1,Carrier ID Status,O,N; CARRIERACCESSINGSTATUS,UINT_1,Carrier Accessing Status,O,N; SUBSTRATECOUNT,UINT_1,Substrate Count,O,N; CONTENTMAP,LIST,Content Map,O,N; SLOTMAP,LIST,Slot Map,O,N; LOCATIONID,ASCII,Location ID,O,N; SLOTMAPSTATUS,UINT_1,Slot Map Status,O,N; USAGE,ASCII,Usage,O,N</td><td class="conflict-cell">Carrier Type,N</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let currentFilter = 'all';
+        
+        function setFilter(btn, filterType) {
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = filterType;
+            filterTable();
+        }
+        
+        function filterTable() {
+            const query = document.getElementById('searchBox').value.toLowerCase().trim();
+            const rows = document.querySelectorAll('#diffTable tbody tr');
+            
+            rows.forEach(row => {
+                let showByFilter = false;
+                if (currentFilter === 'all') {
+                    showByFilter = true;
+                } else if (currentFilter === 'consistent' && row.classList.contains('row-consistent')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'conflict' && row.classList.contains('row-conflict')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'partial' && row.classList.contains('row-partial')) {
+                    showByFilter = true;
+                } else if (currentFilter === 'unique' && row.classList.contains('row-unique')) {
+                    showByFilter = true;
+                }
+                
+                const text = row.textContent.toLowerCase();
+                const showByQuery = text.includes(query);
+                
+                if (showByFilter && showByQuery) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const targetTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', targetTheme);
+            localStorage.setItem('theme', targetTheme);
+        }
+        
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>
